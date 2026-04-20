@@ -14,7 +14,7 @@ import {
   WizardHeader,
   WizardStep,
   PageSection,
-  PageSectionVariants
+  
 } from '@patternfly/react-core';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -133,7 +133,7 @@ const GrantForm: FC<{ onSubmit?: () => void; onCancel?: () => void }> = memo(({ 
       footer={
         <>
           {validationError && step === 1 && (
-            <PageSection variant={PageSectionVariants.light}>
+            <PageSection hasBodyWrapper={false} >
               <Alert variant="danger" title={t('An error occurred')} aria-live="polite" isInline>
                 {validationError}
               </Alert>

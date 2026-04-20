@@ -4,22 +4,24 @@ import { I18nNamespace } from '@config/config';
 import ExternalLink from '@core/components/ExternalLink';
 import DeploymentNetworkConsoleButton from '@pages/components/DeploymentNetworkConsoleButton';
 import {
-  Button,
-  ButtonVariant,
-  DataList,
-  DataListAction,
-  DataListCell,
-  DataListItem,
-  DataListItemCells,
-  DataListItemRow,
-  Flex,
-  FlexItem,
-  Modal,
-  ModalVariant,
-  PageSection,
-  Text,
-  TextContent
+	Button,
+	ButtonVariant,
+	DataList,
+	DataListAction,
+	DataListCell,
+	DataListItem,
+	DataListItemCells,
+	DataListItemRow,
+	Flex,
+	FlexItem,
+	PageSection,
+	Content,
+	
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { useTranslation } from 'react-i18next';
 
 import ConnectorForm from '../components/forms/ConnectorForm';
@@ -78,10 +80,10 @@ const GetStarted: FC<{ siteId: string }> = function ({ siteId }) {
               <DataListCell key={`key=${actionName}`}>
                 <Flex spaceItems={{ default: 'spaceItemsMd' }} direction={{ default: 'column' }}>
                   <FlexItem>
-                    <TextContent>
-                      <Text component="h1">{title}</Text>
-                      <Text component="p">{description}</Text>
-                    </TextContent>
+                    <Content>
+                      <Content component="h1">{title}</Content>
+                      <Content component="p">{description}</Content>
+                    </Content>
                   </FlexItem>
                 </Flex>
               </DataListCell>,
@@ -108,9 +110,9 @@ const GetStarted: FC<{ siteId: string }> = function ({ siteId }) {
 
   return (
     <>
-      <PageSection>
-        <TextContent>
-          <Text component="p">
+      <PageSection hasBodyWrapper={false}>
+        <Content>
+          <Content component="p">
             {t(
               'Skupper is a layer 7 network. It enables secure communication across Kubernetes clusters with no VPNs or special firewall rules',
               { skupperName: process.env.SKUPPER_NAME }
@@ -119,8 +121,8 @@ const GetStarted: FC<{ siteId: string }> = function ({ siteId }) {
             {t('The site console is used during network setup.')}
 
             <ExternalLink href="https://skupper.io/docs/console/index.html" text={t('Learn more about the console')} />
-          </Text>
-        </TextContent>
+          </Content>
+        </Content>
       </PageSection>
 
       <DataList aria-label="get-started-data list">
@@ -154,15 +156,15 @@ const GetStarted: FC<{ siteId: string }> = function ({ siteId }) {
         />
       </DataList>
 
-      <PageSection>
+      <PageSection hasBodyWrapper={false}>
         <DeploymentNetworkConsoleButton />
       </PageSection>
 
-      <PageSection>
+      <PageSection hasBodyWrapper={false}>
         <br />
-        <TextContent>
-          <Text component="h1">{t('More information on using the CLI')}</Text>
-        </TextContent>
+        <Content>
+          <Content component="h1">{t('More information on using the CLI')}</Content>
+        </Content>
         <br />
         <ExternalLink
           href="https://skupper.io/docs/cli/index.html#creating-using-cli"

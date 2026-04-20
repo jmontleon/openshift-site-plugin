@@ -2,18 +2,18 @@ import { useState } from 'react';
 
 import { I18nNamespace } from '@config/config';
 import {
-  Bullseye,
-  Button,
-  EmptyState,
-  EmptyStateActions,
-  EmptyStateBody,
-  EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
-  EmptyStateVariant,
-  Modal,
-  ModalVariant
+	Bullseye,
+	Button,
+	EmptyState,
+	EmptyStateActions,
+	EmptyStateBody,
+	EmptyStateFooter,
+	EmptyStateVariant
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { CubesIcon } from '@patternfly/react-icons';
 import { useTranslation } from 'react-i18next';
 
@@ -27,12 +27,7 @@ const CreateSitePage = function () {
   return (
     <>
       <Bullseye>
-        <EmptyState variant={EmptyStateVariant.xl}>
-          <EmptyStateHeader
-            titleText={t('No site configured')}
-            headingLevel="h4"
-            icon={<EmptyStateIcon icon={CubesIcon} />}
-          />
+        <EmptyState  headingLevel="h4" icon={CubesIcon}  titleText={t('No site configured')} variant={EmptyStateVariant.xl}>
           <EmptyStateBody>
             {t('This namespace is not configured to be a site. Please create a site to get started.')}
           </EmptyStateBody>

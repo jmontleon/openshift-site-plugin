@@ -2,17 +2,19 @@ import { FC, useCallback, useState } from 'react';
 
 import { YellowExclamationTriangleIcon } from '@openshift-console/dynamic-plugin-sdk';
 import {
-  ActionList,
-  ActionListItem,
-  Button,
-  Flex,
-  FlexItem,
-  Icon,
-  Label,
-  Modal,
-  ModalVariant,
-  Title
+	ActionList,
+	ActionListItem,
+	Button,
+	Flex,
+	FlexItem,
+	Icon,
+	Label,
+	Title
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { CheckCircleIcon, ExclamationCircleIcon, InProgressIcon } from '@patternfly/react-icons';
 import { TFunction } from 'react-i18next';
 

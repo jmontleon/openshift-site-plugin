@@ -8,7 +8,6 @@ import {
   Button,
   WizardFooterWrapper,
   Alert,
-  PageSectionVariants,
   PageSection,
   useWizardContext
 } from '@patternfly/react-core';
@@ -134,7 +133,7 @@ export const Footer: FC<FooterProps> = function ({ onCancel, onSubmit }) {
   return (
     <>
       {validated && activeStep?.index === 2 && (
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection hasBodyWrapper={false} >
           <Alert variant="danger" title={t('An error occurred')} aria-live="polite" isInline>
             {validated}
           </Alert>

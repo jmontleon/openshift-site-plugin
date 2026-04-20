@@ -5,26 +5,28 @@ import FormatDateCell from '@core/components/FormatDate';
 import { useWatchedSkupperResource } from '@hooks/useSkupperWatchResource';
 import { ListenerCrdResponse } from '@interfaces/CRD_Listener';
 import {
-  Button,
-  Card,
-  CardBody,
-  CardHeader,
-  CardTitle,
-  CodeBlock,
-  CodeBlockCode,
-  DescriptionList,
-  DescriptionListDescription,
-  DescriptionListGroup,
-  DescriptionListTerm,
-  Flex,
-  FlexItem,
-  Modal,
-  ModalVariant,
-  Tab,
-  TabTitleText,
-  Tabs,
-  Title
+	Button,
+	Card,
+	CardBody,
+	CardHeader,
+	CardTitle,
+	CodeBlock,
+	CodeBlockCode,
+	DescriptionList,
+	DescriptionListDescription,
+	DescriptionListGroup,
+	DescriptionListTerm,
+	Flex,
+	FlexItem,
+	Tab,
+	TabTitleText,
+	Tabs,
+	Title
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { useTranslation } from 'react-i18next';
 import { stringify } from 'yaml';
 

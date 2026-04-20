@@ -15,11 +15,10 @@ const EmptyData: FC<EmptyDataProps> = function ({ message, description, icon }) 
 
   return (
     <Bullseye>
-      <EmptyState variant={EmptyStateVariant.lg} isFullHeight data-testid="sk-emptydata">
-        {icon && <EmptyStateIcon icon={icon} />}
-        <Title headingLevel="h2" size="lg">
+      <EmptyState titleText={<Title headingLevel="h2" size="lg">
           {message || t('Data not found')}
-        </Title>
+        </Title>} variant={EmptyStateVariant.lg} isFullHeight data-testid="sk-emptydata">
+        {icon && <EmptyStateIcon icon={icon} />}
         {description && <EmptyStateBody>{description}</EmptyStateBody>}
       </EmptyState>
     </Bullseye>

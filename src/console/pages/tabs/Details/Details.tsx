@@ -14,19 +14,21 @@ import { useWatchedSkupperResource } from '@hooks/useSkupperWatchResource';
 import { CrdStatusCondition, StatusSiteType } from '@interfaces/CRD_Base';
 import { SKColumn, SKComponentProps } from '@interfaces/SkTable.interfaces';
 import {
-  DescriptionList,
-  DescriptionListTerm,
-  DescriptionListGroup,
-  DescriptionListDescription,
-  Card,
-  CardHeader,
-  CardBody,
-  Title,
-  Button,
-  Modal,
-  ModalVariant,
-  Icon
+	DescriptionList,
+	DescriptionListTerm,
+	DescriptionListGroup,
+	DescriptionListDescription,
+	Card,
+	CardHeader,
+	CardBody,
+	Title,
+	Button,
+	Icon
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { CheckCircleIcon, ExclamationCircleIcon, PenIcon } from '@patternfly/react-icons';
 import { useTranslation } from 'react-i18next';
 

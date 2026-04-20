@@ -2,19 +2,21 @@ import { FC, useCallback, useState } from 'react';
 
 import { I18nNamespace } from '@config/config';
 import {
-  Title,
-  Button,
-  Modal,
-  ModalVariant,
-  Toolbar,
-  ToolbarContent,
-  ToolbarItem,
-  Alert,
-  AlertActionCloseButton,
-  Stack,
-  StackItem,
-  PageSection
+	Title,
+	Button,
+	Toolbar,
+	ToolbarContent,
+	ToolbarItem,
+	Alert,
+	AlertActionCloseButton,
+	Stack,
+	StackItem,
+	PageSection
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { useTranslation } from 'react-i18next';
 
 import {} from '@interfaces/CRD_AccessToken';
@@ -51,7 +53,7 @@ const Links: FC<{ siteId: string }> = function ({ siteId }) {
   }
 
   return (
-    <PageSection>
+    <PageSection hasBodyWrapper={false}>
       {showAlert === 'show' && (
         <Alert
           hidden={true}

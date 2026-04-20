@@ -8,24 +8,26 @@ import { useWatchedSkupperResource } from '@hooks/useSkupperWatchResource';
 import { Listener } from '@interfaces/REST.interfaces';
 import { SKColumn, SKComponentProps } from '@interfaces/SkTable.interfaces';
 import {
-  Button,
-  Modal,
-  ModalVariant,
-  Alert,
-  Stack,
-  StackItem,
-  AlertActionCloseButton,
-  DrawerPanelContent,
-  DrawerHead,
-  DrawerActions,
-  DrawerCloseButton,
-  Drawer,
-  DrawerContent,
-  DrawerContentBody,
-  DrawerPanelBody,
-  Card,
-  CardBody
+	Button,
+	Alert,
+	Stack,
+	StackItem,
+	AlertActionCloseButton,
+	DrawerPanelContent,
+	DrawerHead,
+	DrawerActions,
+	DrawerCloseButton,
+	Drawer,
+	DrawerContent,
+	DrawerContentBody,
+	DrawerPanelBody,
+	Card,
+	CardBody
 } from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 

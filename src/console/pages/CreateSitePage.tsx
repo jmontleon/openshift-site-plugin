@@ -8,10 +8,10 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   EmptyStateVariant,
   Modal,
+  ModalBody,
+  ModalHeader,
   ModalVariant
 } from '@patternfly/react-core';
 import { CubesIcon } from '@patternfly/react-icons';
@@ -27,12 +27,7 @@ const CreateSitePage = function () {
   return (
     <>
       <Bullseye>
-        <EmptyState variant={EmptyStateVariant.xl}>
-          <EmptyStateHeader
-            titleText={t('No site configured')}
-            headingLevel="h4"
-            icon={<EmptyStateIcon icon={CubesIcon} />}
-          />
+        <EmptyState variant={EmptyStateVariant.xl} titleText={t('No site configured')} headingLevel="h4" icon={CubesIcon}>
           <EmptyStateBody>
             {t('This namespace is not configured to be a site. Please create a site to get started.')}
           </EmptyStateBody>
@@ -45,13 +40,14 @@ const CreateSitePage = function () {
       </Bullseye>
 
       <Modal
-        title={t('Create site')}
         variant={ModalVariant.medium}
         isOpen={isOpen}
         aria-label="Form create site"
-        showClose={false}
       >
-        <SiteForm onCancel={() => setIsOpen(false)} />
+        <ModalHeader title={t('Create site')} />
+        <ModalBody>
+          <SiteForm onCancel={() => setIsOpen(false)} />
+        </ModalBody>
       </Modal>
     </>
   );

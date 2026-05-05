@@ -19,6 +19,7 @@ import {
   Flex,
   FlexItem,
   Modal,
+  ModalBody,
   ModalVariant,
   Tab,
   TabTitleText,
@@ -144,19 +145,21 @@ const ListenerDetails: FC<ListenerDetailsProps> = function ({ name, onUpdate }) 
         </Tab>
       </Tabs>
 
-      <Modal isOpen={!!isOpen} variant={ModalVariant.medium} aria-label="Form edit listener" showClose={false}>
-        {listener && (
-          <ListenerForm
-            title={t('Update listener')}
-            onSubmit={handleModalSubmit}
-            onCancel={handleModalClose}
-            listenerName={listener.metadata.name}
-            attributes={{
-              ...listener.spec,
-              ...listener.metadata
-            }}
-          />
-        )}
+      <Modal isOpen={!!isOpen} variant={ModalVariant.medium} aria-label="Form edit listener">
+        <ModalBody>
+          {listener && (
+            <ListenerForm
+              title={t('Update listener')}
+              onSubmit={handleModalSubmit}
+              onCancel={handleModalClose}
+              listenerName={listener.metadata.name}
+              attributes={{
+                ...listener.spec,
+                ...listener.metadata
+              }}
+            />
+          )}
+        </ModalBody>
       </Modal>
     </>
   );

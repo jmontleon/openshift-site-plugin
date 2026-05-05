@@ -24,6 +24,8 @@ import {
   Title,
   Button,
   Modal,
+  ModalBody,
+  ModalHeader,
   ModalVariant,
   Icon
 } from '@patternfly/react-core';
@@ -234,12 +236,12 @@ const Details: FC<{ onGoTo: (page: number) => void }> = function ({ onGoTo }) {
         </Card>
       )}
       <Modal
-        title={t('Edit site')}
         variant={ModalVariant.medium}
         isOpen={isModalOpen}
         aria-label="Form edit site"
-        showClose={false}
       >
+        <ModalHeader title={t('Edit site')} />
+        <ModalBody>
         <SiteForm
           siteName={site?.name}
           linkAccess={site?.linkAccess}
@@ -250,6 +252,7 @@ const Details: FC<{ onGoTo: (page: number) => void }> = function ({ onGoTo }) {
           resourceVersion={site?.resourceVersion}
           onCancel={handleClose}
         />
+        </ModalBody>
       </Modal>
     </>
   );

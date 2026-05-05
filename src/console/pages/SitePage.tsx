@@ -3,7 +3,7 @@ import { FC, ReactNode, Suspense, useState } from 'react';
 import Connectors from '@pages/tabs/Connectors/Connectors';
 import Listeners from '@pages/tabs/Listeners/Listeners';
 import YAML from '@pages/tabs/YAML';
-import { PageSection, PageSectionVariants, PageNavigation, Bullseye, Spinner } from '@patternfly/react-core';
+import { PageSection, PageSectionVariants, Bullseye, Spinner } from '@patternfly/react-core';
 
 import AlertStatus from './components/AlertStatus';
 import { TabNavigation } from './components/MenuTabs';
@@ -31,9 +31,7 @@ const SitePage: FC<{ siteId: string }> = function ({ siteId }) {
     <>
       <AlertStatus />
       <PageSection variant={PageSectionVariants.light} padding={{ default: 'noPadding' }} className="pf-v5-u-mx-md">
-        <PageNavigation>
-          <TabNavigation activeTabKey={activeTabKey} setActiveTabKey={setActiveTabKey} />
-        </PageNavigation>
+        <TabNavigation activeTabKey={activeTabKey} setActiveTabKey={setActiveTabKey} />
 
         <Suspense
           fallback={

@@ -106,21 +106,17 @@ const Links: FC<{ siteId: string }> = function ({ siteId }) {
         </StackItem>
 
         <Modal
-          hasNoBodyWrapper
           isOpen={isLinkModalOpen}
           variant={ModalVariant.large}
           aria-label="Form create link"
-          showClose={false}
         >
           <LinkForm onSubmit={handleModalClose} onCancel={handleModalClose} siteId={siteId} />
         </Modal>
 
         <Modal
-          hasNoBodyWrapper
           isOpen={!!isTokenModalOpen}
           variant={ModalVariant.large}
           aria-label="Form issue token"
-          showClose={false}
         >
           <GrantForm onSubmit={handleTokenModalClose} onCancel={handleTokenModalClose} />
         </Modal>

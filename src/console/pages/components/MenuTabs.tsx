@@ -1,4 +1,4 @@
-import { FC, KeyboardEvent, MouseEvent, useEffect } from 'react';
+import { FC, MouseEvent, useEffect } from 'react';
 
 import { I18nNamespace } from '@config/config';
 import { useWatchedSkupperResource } from '@hooks/useSkupperWatchResource';
@@ -38,7 +38,7 @@ export const TabNavigation: FC<TabNavigationProps> = function ({ activeTabKey, s
       mountOnEnter
       unmountOnExit
       activeKey={activeTabKey}
-      onSelect={(_: MouseEvent | KeyboardEvent | MouseEvent, tabIndex: string | number) => setActiveTabKey(tabIndex)}
+      onSelect={(_: MouseEvent, tabIndex: string | number) => setActiveTabKey(tabIndex)}
     >
       <Tab
         eventKey={MenuTabsMapKey.getStarted}

@@ -133,9 +133,9 @@ const FormPage: FC<FormPageProps> = function ({
   const [isExpanded, setIsExpanded] = useState(false);
   const { validated, validateInput } = useValidatedInput();
 
-  const handleToggle = useCallback(() => {
-    setIsExpanded(!isExpanded);
-  }, [isExpanded]);
+  const handleToggle = useCallback((_event: React.MouseEvent, isExpanded: boolean) => {
+    setIsExpanded(isExpanded);
+  }, []);
 
   const handleChangeName = (value: string) => {
     setName(value);

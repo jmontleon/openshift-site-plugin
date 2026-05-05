@@ -19,6 +19,7 @@ import {
   Flex,
   FlexItem,
   Modal,
+  ModalBody,
   ModalVariant,
   Tab,
   TabTitleText,
@@ -156,19 +157,21 @@ const ConnectorDetails: FC<ConnectorDetailsProps> = function ({ name, onUpdate }
           </Card>
         </Tab>
       </Tabs>
-      <Modal isOpen={!!isOpen} variant={ModalVariant.medium} aria-label="Form edit listener" showClose={false}>
-        {connector && (
-          <ConnectorForm
-            title={t('Update connector')}
-            onSubmit={handleModalSubmit}
-            onCancel={handleModalClose}
-            connectorName={connector.metadata.name}
-            attributes={{
-              ...connector.spec,
-              ...connector.metadata
-            }}
-          />
-        )}
+      <Modal isOpen={!!isOpen} variant={ModalVariant.medium} aria-label="Form edit listener">
+        <ModalBody>
+          {connector && (
+            <ConnectorForm
+              title={t('Update connector')}
+              onSubmit={handleModalSubmit}
+              onCancel={handleModalClose}
+              connectorName={connector.metadata.name}
+              attributes={{
+                ...connector.spec,
+                ...connector.metadata
+              }}
+            />
+          )}
+        </ModalBody>
       </Modal>
     </>
   );

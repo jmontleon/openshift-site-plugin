@@ -133,7 +133,7 @@ const GrantForm: FC<{ onSubmit?: () => void; onCancel?: () => void }> = memo(({ 
       footer={
         <>
           {validationError && step === 1 && (
-            <PageSection variant={PageSectionVariants.light}>
+            <PageSection variant={PageSectionVariants.secondary}>
               <Alert variant="danger" title={t('An error occurred')} aria-live="polite" isInline>
                 {validationError}
               </Alert>

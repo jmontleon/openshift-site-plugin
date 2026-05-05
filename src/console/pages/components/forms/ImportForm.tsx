@@ -17,7 +17,7 @@ import {
   Stack,
   StackItem,
   Icon,
-  TextContent,
+  Content,
   Tabs,
   Tab,
   TabTitleText,
@@ -239,28 +239,28 @@ export const ImportForm: FC<{
         <>
           {!value && null}
           {value === 'Created' && (
-            <TextContent>
+            <Content>
               <Icon isInline status="success">
                 <CheckCircleIcon />
               </Icon>{' '}
               {value}
-            </TextContent>
+            </Content>
           )}
           {value === 'Updated' && (
-            <TextContent>
+            <Content>
               <Icon isInline status="info">
                 <CheckCircleIcon />
               </Icon>{' '}
               {value}
-            </TextContent>
+            </Content>
           )}
           {value === 'Error' && (
-            <TextContent>
+            <Content>
               <Icon isInline status="danger">
                 <ExclamationCircleIcon />
               </Icon>{' '}
               {value}
-            </TextContent>
+            </Content>
           )}
         </>
       )

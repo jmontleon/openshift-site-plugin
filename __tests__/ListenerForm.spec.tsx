@@ -39,7 +39,7 @@ describe('ListenerForm', () => {
   it('enables submit when required fields are filled', () => {
     renderForm();
 
-    const submitButton = screen.getByText('Submit');
+    const submitButton = screen.getByRole('button', { name: 'Submit' });
     expect(submitButton).toBeDisabled();
 
     fireEvent.change(screen.getByLabelText('form name input'), {

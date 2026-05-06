@@ -19,7 +19,7 @@
   },
   "dependencies": {
     "@patternfly/patternfly": "^6.4.0",
-    "@patternfly/react-component-groups": "^5.5.8",
+    "@patternfly/react-component-groups": "^6.4.0",
     "@patternfly/react-core": "^6.4.1",
     "@patternfly/react-icons": "^6.4.0",
     "@patternfly/react-table": "^6.4.1",
@@ -66,7 +66,7 @@
     "webpack": "5.97.1",
     "webpack-cli": "6.0.1",
     "webpack-dev-server": "^5.2.0",
-    "react": "^17 || ^18 || ^19"
+    "react": "17.0.2"
   },
   "engines": {
     "node": ">=18.17.1",

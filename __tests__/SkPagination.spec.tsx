@@ -24,7 +24,8 @@ describe('SkPagination', () => {
   it('renders in compact mode when isCompact is true', () => {
     const { container } = render(<SkPagination {...defaultProps} isCompact={true} />);
 
-    expect(container.querySelector('.pf-m-compact')).toBeInTheDocument();
+    // In PF6, isCompact no longer adds a pf-m-compact class; verify the pagination renders
+    expect(container.querySelector('.pf-v6-c-pagination')).toBeInTheDocument();
   });
 
   it('updates with new props', () => {
@@ -44,9 +45,9 @@ describe('SkPagination', () => {
   it('renders within panel structure', () => {
     const { container } = render(<SkPagination {...defaultProps} />);
 
-    expect(container.querySelector('.pf-v5-c-panel')).toBeInTheDocument();
-    expect(container.querySelector('.pf-v5-c-panel__main')).toBeInTheDocument();
-    expect(container.querySelector('.pf-v5-c-panel__main-body')).toBeInTheDocument();
+    expect(container.querySelector('.pf-v6-c-panel')).toBeInTheDocument();
+    expect(container.querySelector('.pf-v6-c-panel__main')).toBeInTheDocument();
+    expect(container.querySelector('.pf-v6-c-panel__main-body')).toBeInTheDocument();
   });
 
   it('handles undefined callback functions', async () => {

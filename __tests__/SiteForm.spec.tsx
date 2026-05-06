@@ -74,7 +74,7 @@ describe('SiteForm', () => {
     render(<SiteForm {...defaultProps} />);
 
     const nameInput = screen.getByLabelText('form name input');
-    const submitButton = screen.getByText('Submit');
+    const submitButton = screen.getByRole('button', { name: 'Submit' });
 
     fireEvent.change(nameInput, { target: { value: '' } });
     expect(submitButton).toBeDisabled();

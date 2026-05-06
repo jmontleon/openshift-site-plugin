@@ -134,7 +134,7 @@ export const Footer: FC<FooterProps> = function ({ onCancel, onSubmit }) {
   return (
     <>
       {validated && activeStep?.index === 2 && (
-        <PageSection variant={PageSectionVariants.light}>
+        <PageSection variant={PageSectionVariants.default}>
           <Alert variant="danger" title={t('An error occurred')} aria-live="polite" isInline>
             {validated}
           </Alert>

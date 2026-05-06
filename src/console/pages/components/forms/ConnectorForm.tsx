@@ -140,7 +140,7 @@ const ConnectorForm: FC<{
             fieldId="port-input"
             isRequired
             label={t('Port')}
-            labelIcon={<TooltipInfoButton content={t('tooltipPort')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipPort')} />}
             title=""
           >
             <TextInput aria-label="form port input" value={port} onChange={(_, value) => handleChangePort(value)} />
@@ -149,7 +149,7 @@ const ConnectorForm: FC<{
           <FormGroup
             fieldId="routing-key-input"
             label={t('Routing key')}
-            labelIcon={<TooltipInfoButton content={t('tooltipRoutingKey')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipRoutingKey')} />}
             title=""
           >
             <TextInput
@@ -162,7 +162,7 @@ const ConnectorForm: FC<{
           <FormGroup
             fieldId="selector-input"
             label={t('Selector')}
-            labelIcon={<TooltipInfoButton content={t('tooltipConnectorSelector')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipConnectorSelector')} />}
             title=""
           >
             <TextInput
@@ -176,7 +176,7 @@ const ConnectorForm: FC<{
           <FormGroup
             fieldId="host-input"
             label={t('Host')}
-            labelIcon={<TooltipInfoButton content={t('tooltipConnectorHost')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipConnectorHost')} />}
             title=""
           >
             <TextInput aria-label="form host input" value={host} onChange={(_, value) => handleChangeHost(value)} />
@@ -185,7 +185,7 @@ const ConnectorForm: FC<{
           <FormGroup
             fieldId="tls-secret-input"
             label={t('TLS secret')}
-            labelIcon={<TooltipInfoButton content={t('tooltipTlsCredentials')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipTlsCredentials')} />}
             title=""
           >
             <TextInput

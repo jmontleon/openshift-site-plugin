@@ -30,7 +30,7 @@ const SitePage: FC<{ siteId: string }> = function ({ siteId }) {
   return (
     <>
       <AlertStatus />
-      <PageSection variant={PageSectionVariants.light} padding={{ default: 'noPadding' }} className="pf-v5-u-mx-md">
+      <PageSection variant={PageSectionVariants.default} padding={{ default: 'noPadding' }} className="pf-v5-u-mx-md">
         <TabNavigation activeTabKey={activeTabKey} setActiveTabKey={setActiveTabKey} />
 
         <Suspense

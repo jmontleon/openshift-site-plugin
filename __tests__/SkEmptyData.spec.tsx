@@ -34,7 +34,7 @@ describe('EmptyData', () => {
     render(<EmptyData icon={SearchIcon} />);
 
     expect(screen.getByTestId('sk-emptydata')).toBeInTheDocument();
-    const icon = document.querySelector('.pf-v5-c-empty-state__icon');
+    const icon = document.querySelector('.pf-v6-c-empty-state__icon');
     expect(icon).toBeInTheDocument();
   });
 
@@ -47,7 +47,7 @@ describe('EmptyData', () => {
     expect(screen.getByTestId('sk-emptydata')).toBeInTheDocument();
     expect(screen.getByText(testMessage)).toBeInTheDocument();
     expect(screen.getByText(testDescription)).toBeInTheDocument();
-    const icon = document.querySelector('.pf-v5-c-empty-state__icon');
+    const icon = document.querySelector('.pf-v6-c-empty-state__icon');
     expect(icon).toBeInTheDocument();
   });
 });

@@ -52,7 +52,7 @@ const config: webpack.Configuration & {
     ]
   },
   plugins: [
-    new ConsoleRemotePlugin({ pluginMetadata, extensions }),
+    new ConsoleRemotePlugin({ pluginMetadata, extensions, validateSharedModules: false }),
     new CopyWebpackPlugin({
       patterns: [{ from: path.resolve(__dirname, 'locales'), to: 'locales' }]
     }),

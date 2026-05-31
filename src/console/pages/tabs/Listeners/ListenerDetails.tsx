@@ -144,7 +144,7 @@ const ListenerDetails: FC<ListenerDetailsProps> = function ({ name, onUpdate }) 
         </Tab>
       </Tabs>
 
-      <Modal isOpen={!!isOpen} variant={ModalVariant.medium} aria-label="Form edit listener" showClose={false}>
+      <Modal isOpen={!!isOpen} variant={ModalVariant.medium} aria-label="Form edit listener">
         {listener && (
           <ListenerForm
             title={t('Update listener')}

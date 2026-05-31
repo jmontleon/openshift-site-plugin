@@ -28,7 +28,6 @@ const DeleteSiteButton: FC<{ id: string }> = function ({ id }) {
       <WarningModal
         isOpen={isOpen}
         title={t('Permanently remove the site')}
-        showClose={false}
         onClose={() => setIsOpen(false)}
         onConfirm={handleDeleteSite}
         confirmButtonVariant={ButtonVariant.danger}

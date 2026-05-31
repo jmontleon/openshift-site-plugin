@@ -197,7 +197,7 @@ const FormPage: FC<FormPageProps> = function ({
       {show.linkAccess && (
         <FormGroup
           label={t('Link access')}
-          labelIcon={<TooltipInfoButton content={t('tooltipSiteLinkAccess')} />}
+          labelHelp={<TooltipInfoButton content={t('tooltipSiteLinkAccess')} />}
           fieldId="form-linkAccess"
           data-testid="link-access-group"
         >
@@ -303,7 +303,7 @@ const WaitSiteCreation = function () {
   return (
     <Card isPlain data-testid="loading-card">
       <CardBody>
-        <PageSection variant={PageSectionVariants.light} padding={{ default: 'noPadding' }}>
+        <PageSection variant={PageSectionVariants.default} padding={{ default: 'noPadding' }}>
           <LoadingPage message={t('Please wait while the Site is being installed. This may take a few seconds...')} />
         </PageSection>
       </CardBody>
@@ -342,7 +342,7 @@ const SecondaryOptions: FC<SecondaryOptionsProps> = function ({
         <FormGroup
           fieldId="service-account-input"
           label={t('Service account')}
-          labelIcon={<TooltipInfoButton content={t('tooltipServiceAccount')} />}
+          labelHelp={<TooltipInfoButton content={t('tooltipServiceAccount')} />}
           data-testid="service-account-group"
         >
           <TextInput
@@ -359,7 +359,7 @@ const SecondaryOptions: FC<SecondaryOptionsProps> = function ({
         <FormGroup
           fieldId="defaultIssuer-checkbox"
           label={t('Default issuer')}
-          labelIcon={<TooltipInfoButton content={t('tooltipDefaultIssuer')} />}
+          labelHelp={<TooltipInfoButton content={t('tooltipDefaultIssuer')} />}
           className="pf-v5-u-mt-md"
           data-testid="default-issuer-group"
         >

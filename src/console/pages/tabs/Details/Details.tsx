@@ -24,6 +24,7 @@ import {
   Title,
   Button,
   Modal,
+  ModalHeader,
   ModalVariant
 } from '@patternfly/react-core';
 import { CheckCircleIcon, ExclamationCircleIcon, PenIcon } from '@patternfly/react-icons';
@@ -229,12 +230,11 @@ const Details: FC<{ onGoTo: (page: number) => void }> = function ({ onGoTo }) {
         </Card>
       )}
       <Modal
-        title={t('Edit site')}
         variant={ModalVariant.medium}
         isOpen={isModalOpen}
         aria-label="Form edit site"
-        showClose={false}
       >
+        <ModalHeader title={t('Edit site')} />
         <SiteForm
           siteName={site?.name}
           linkAccess={site?.linkAccess}

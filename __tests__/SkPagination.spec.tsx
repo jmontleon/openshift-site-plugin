@@ -24,7 +24,9 @@ describe('SkPagination', () => {
   it('renders in compact mode when isCompact is true', () => {
     const { container } = render(<SkPagination {...defaultProps} isCompact={true} />);
 
-    expect(container.querySelector('.pf-m-compact')).toBeInTheDocument();
+    // In PF6, compact mode hides first/last nav buttons and page input rather than adding pf-m-compact class
+    expect(container.querySelector('[data-action="first"]')).not.toBeInTheDocument();
+    expect(container.querySelector('[data-action="last"]')).not.toBeInTheDocument();
   });
 
   it('updates with new props', () => {

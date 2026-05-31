@@ -77,10 +77,8 @@ const Header: FC<{ site: SiteView | undefined; t: TFunction }> = function ({ sit
       )}
 
       <Modal
-        hasNoBodyWrapper
         isOpen={isImportModalOpen}
         variant={ModalVariant.large}
-        showClose={false}
         aria-label="import-modal"
       >
         <ImportForm onSubmit={handleImportClose} />

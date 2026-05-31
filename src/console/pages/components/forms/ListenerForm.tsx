@@ -119,7 +119,7 @@ const ListenerForm: FC<{
             fieldId="port-input"
             isRequired
             label={t('Port')}
-            labelIcon={<TooltipInfoButton content={t('tooltipPort')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipPort')} />}
             title=""
           >
             <TextInput aria-label="form port input" value={port} onChange={(_, value) => handleChangePort(value)} />
@@ -128,7 +128,7 @@ const ListenerForm: FC<{
           <FormGroup
             fieldId="routing-key-input"
             label={t('Routing key')}
-            labelIcon={<TooltipInfoButton content={t('tooltipRoutingKey')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipRoutingKey')} />}
             title=""
           >
             <TextInput
@@ -141,7 +141,7 @@ const ListenerForm: FC<{
           <FormGroup
             fieldId="service-name-input"
             label={t('Service name')}
-            labelIcon={<TooltipInfoButton content={t('tooltipListenerHost')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipListenerHost')} />}
           >
             <TextInput
               aria-label="form service name input"
@@ -153,7 +153,7 @@ const ListenerForm: FC<{
           <FormGroup
             fieldId="tls-secret-input"
             label={t('TLS secret')}
-            labelIcon={<TooltipInfoButton content={t('tooltipTlsCredentials')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipTlsCredentials')} />}
             title=""
           >
             <TextInput

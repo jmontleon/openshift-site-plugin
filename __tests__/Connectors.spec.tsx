@@ -83,8 +83,10 @@ describe('Connectors', () => {
       render(<Connectors />);
 
       fireEvent.click(screen.getByText('test-connector'));
-      fireEvent.click(screen.getByLabelText('Close drawer panel'));
-      expect(screen.queryByLabelText('Close drawer panel')).not.toBeInTheDocument();
+      const closeButton = screen.getByLabelText('Close drawer panel');
+      fireEvent.click(closeButton);
+      // In PF6, the drawer panel remains in the DOM with hidden attribute instead of being removed
+      expect(closeButton.closest('[hidden]')).toBeTruthy();
     });
   });
 

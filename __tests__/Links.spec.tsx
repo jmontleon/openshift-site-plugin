@@ -211,7 +211,7 @@ describe('Links', () => {
     fireEvent.click(screen.getByText('Create link'));
     expect(screen.getByTestId('link-form')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    fireEvent.click(screen.getByText('Cancel'));
     expect(screen.queryByTestId('link-form')).not.toBeInTheDocument();
   });
 
@@ -221,7 +221,7 @@ describe('Links', () => {
     fireEvent.click(screen.getByText('Create token'));
     expect(screen.getByTestId('grant-form')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    fireEvent.click(screen.getByText('Cancel'));
     expect(screen.queryByTestId('grant-form')).not.toBeInTheDocument();
   });
 

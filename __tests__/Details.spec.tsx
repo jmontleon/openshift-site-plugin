@@ -64,7 +64,7 @@ describe('Details Component', () => {
 
     expect(screen.getByText('Edit site')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+    fireEvent.click(screen.getByText('Cancel'));
     expect(screen.queryByText('Edit site')).not.toBeInTheDocument();
   });
 

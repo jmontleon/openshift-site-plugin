@@ -33,7 +33,7 @@ describe('GrantForm', () => {
   it('renders wizard with initial step', () => {
     render(<GrantForm onSubmit={mockOnSubmit} onCancel={mockOnCancel} />);
 
-    expect(screen.getByText('Create')).toBeInTheDocument();
+    expect(screen.getByText('Submit')).toBeInTheDocument();
     expect(screen.getByText('Cancel')).toBeInTheDocument();
   });
 
@@ -46,7 +46,7 @@ describe('GrantForm', () => {
       target: { value: 'test-grant' }
     });
 
-    fireEvent.click(screen.getByText('Create'));
+    fireEvent.click(screen.getByText('Submit'));
 
     await waitFor(() => {
       expect(mockCreateGrant).toHaveBeenCalledWith(
@@ -72,7 +72,7 @@ describe('GrantForm', () => {
       target: { value: 'test-grant' }
     });
 
-    fireEvent.click(screen.getByText('Create'));
+    fireEvent.click(screen.getByText('Submit'));
 
     await waitFor(() => {
       expect(screen.getByText('An error occurred')).toBeInTheDocument();
@@ -96,7 +96,7 @@ describe('GrantForm', () => {
       target: { value: 'test-grant' }
     });
 
-    fireEvent.click(screen.getByText('Create'));
+    fireEvent.click(screen.getByText('Submit'));
 
     await waitFor(() => {
       expect(mockCreateGrant).toHaveBeenCalled();

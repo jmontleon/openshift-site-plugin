@@ -2,8 +2,6 @@ import { I18nNamespace } from '@config/config';
 import {
   Bullseye,
   EmptyState,
-  EmptyStateHeader,
-  EmptyStateIcon,
   EmptyStateBody,
   PageSection,
   EmptyStateVariant
@@ -17,12 +15,12 @@ const ErrorOldSkupperVersionPage = function () {
   return (
     <PageSection>
       <Bullseye>
-        <EmptyState variant={EmptyStateVariant.xl}>
-          <EmptyStateHeader
-            titleText={t('Site Plugin Incompatibility')}
-            headingLevel="h4"
-            icon={<EmptyStateIcon icon={LockIcon} />}
-          />
+        <EmptyState
+          variant={EmptyStateVariant.xl}
+          titleText={t('Site Plugin Incompatibility')}
+          headingLevel="h4"
+          icon={LockIcon}
+        >
           <EmptyStateBody>
             {t(
               'It appears that you are using an older version, and as a result, the Site Plugin is not accessible due to incompatibility issues. To resolve this, please upgrade to the latest version to ensure full functionality and compatibility with all site plugins.'

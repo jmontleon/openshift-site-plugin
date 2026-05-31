@@ -1,4 +1,4 @@
 /** avoid drawer header = 50% parent height */
-.pf-v5-c-drawer__body {
+.pf-v6-c-drawer__body {
   height: auto;
 }

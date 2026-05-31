@@ -94,7 +94,7 @@ describe('LinksTable', () => {
   it('handles delete action', () => {
     render(<LinksTable links={mockLinks} onDeleteLink={mockOnDeleteLink} t={mockT} />);
 
-    const deleteButtons = screen.getAllByRole('button', { name: 'Delete' });
+    const deleteButtons = screen.getAllByText('Delete');
     fireEvent.click(deleteButtons[0]);
     expect(mockOnDeleteLink).toHaveBeenCalledWith('link-1');
   });

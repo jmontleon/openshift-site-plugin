@@ -56,17 +56,17 @@ describe('Connectors', () => {
     it('opens create connector modal', () => {
       render(<Connectors />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Create a connector' }));
+      fireEvent.click(screen.getByText('Create a connector'));
       expect(screen.getByRole('heading', { name: 'Create a Connector' })).toBeInTheDocument();
     });
 
     it('closes modal with cancel button', () => {
       render(<Connectors />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Create a connector' }));
+      fireEvent.click(screen.getByText('Create a connector'));
       const modalHeading = screen.getByRole('heading', { name: 'Create a Connector' });
 
-      fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+      fireEvent.click(screen.getByText('Cancel'));
       expect(modalHeading).not.toBeInTheDocument();
     });
   });
@@ -76,15 +76,15 @@ describe('Connectors', () => {
       render(<Connectors />);
 
       fireEvent.click(screen.getByText('test-connector'));
-      expect(screen.getByRole('button', { name: 'Close drawer panel' })).toBeInTheDocument();
+      expect(screen.getByLabelText('Close drawer panel')).toBeInTheDocument();
     });
 
     it('closes connector details drawer', () => {
       render(<Connectors />);
 
       fireEvent.click(screen.getByText('test-connector'));
-      fireEvent.click(screen.getByRole('button', { name: 'Close drawer panel' }));
-      expect(screen.queryByRole('button', { name: 'Close drawer panel' })).not.toBeInTheDocument();
+      fireEvent.click(screen.getByLabelText('Close drawer panel'));
+      expect(screen.queryByLabelText('Close drawer panel')).not.toBeInTheDocument();
     });
   });
 

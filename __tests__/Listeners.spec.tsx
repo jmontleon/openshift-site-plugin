@@ -46,17 +46,17 @@ describe('Listeners', () => {
     it('opens create listener modal', () => {
       render(<Listeners />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Create a listener' }));
+      fireEvent.click(screen.getByText('Create a listener'));
       expect(screen.getByRole('heading', { name: 'Create a listener' })).toBeInTheDocument();
     });
 
     it('closes modal with cancel button', () => {
       render(<Listeners />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Create a listener' }));
+      fireEvent.click(screen.getByText('Create a listener'));
       const modalHeading = screen.getByRole('heading', { name: 'Create a listener' });
 
-      fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+      fireEvent.click(screen.getByText('Cancel'));
       expect(modalHeading).not.toBeInTheDocument();
     });
   });

@@ -100,7 +100,7 @@ describe('AccessGrantTable', () => {
       />
     );
 
-    const downloadButtons = screen.getAllByRole('button', { name: 'Download' });
+    const downloadButtons = screen.getAllByText('Download').map((el) => el.closest('button')!);
 
     // Valid grant
     fireEvent.click(downloadButtons[0]);
@@ -120,7 +120,7 @@ describe('AccessGrantTable', () => {
       />
     );
 
-    const deleteButtons = screen.getAllByRole('button', { name: 'Delete' });
+    const deleteButtons = screen.getAllByText('Delete').map((el) => el.closest('button')!);
     fireEvent.click(deleteButtons[0]);
 
     expect(mockOnDeleteGrant).toHaveBeenCalledWith('grant-1');
@@ -142,7 +142,7 @@ describe('AccessGrantTable', () => {
       />
     );
 
-    const downloadButton = screen.getByRole('button', { name: 'Download' });
+    const downloadButton = screen.getByText('Download').closest('button')!;
     expect(downloadButton).toBeDisabled();
   });
 

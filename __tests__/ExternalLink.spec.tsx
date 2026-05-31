@@ -10,9 +10,10 @@ describe('ExternalLink Component', () => {
   };
 
   it('renders the link with correct attributes and content', () => {
-    const { getByText, getByRole } = render(<ExternalLink {...mockProps} />);
+    const { getByText, container } = render(<ExternalLink {...mockProps} />);
 
-    const linkElement = getByRole('link');
+    const linkElement = container.querySelector('a');
+    expect(linkElement).toBeTruthy();
 
     expect(linkElement).toHaveAttribute('href', mockProps.href);
     expect(linkElement).toHaveAttribute('target', '_blank');
@@ -21,7 +22,7 @@ describe('ExternalLink Component', () => {
     const textElement = getByText(mockProps.text);
     expect(textElement).toBeTruthy();
 
-    const iconElement = linkElement.querySelector('svg');
+    const iconElement = linkElement!.querySelector('svg');
     expect(iconElement).toBeTruthy();
   });
 

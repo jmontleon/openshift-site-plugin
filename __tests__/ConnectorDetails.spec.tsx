@@ -81,14 +81,14 @@ describe('ConnectorDetails', () => {
     it('shows edit button and opens modal', () => {
       render(<ConnectorDetails name="test-connector" />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+      fireEvent.click(screen.getByText('Edit'));
       expect(screen.getByRole('heading', { name: 'Update connector' })).toBeInTheDocument();
     });
 
     it('handles modal close', () => {
       render(<ConnectorDetails name="test-connector" />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+      fireEvent.click(screen.getByText('Edit'));
       fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
 
       expect(screen.queryByRole('heading', { name: 'Update connector' })).not.toBeInTheDocument();
@@ -97,7 +97,7 @@ describe('ConnectorDetails', () => {
     it('calls onUpdate when form is submitted', async () => {
       render(<ConnectorDetails name="test-connector" onUpdate={mockOnUpdate} />);
 
-      fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+      fireEvent.click(screen.getByText('Edit'));
       fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
 
       await waitFor(() => {

@@ -4,8 +4,6 @@ import {
   Spinner,
   EmptyState,
   EmptyStateBody,
-  EmptyStateHeader,
-  EmptyStateIcon,
   Card,
   Bullseye
 } from '@patternfly/react-core';
@@ -29,8 +27,7 @@ const LoadingPage: FC<LoadingPageProps> = function ({ isFLoating = false, messag
   return (
     <Card isPlain isFullHeight style={isFLoating ? floatLoader : undefined} data-testid="sk-loading">
       <Bullseye>
-        <EmptyState>
-          <EmptyStateHeader icon={<EmptyStateIcon icon={Spinner} />} />
+        <EmptyState icon={Spinner}>
           <EmptyStateBody>{message}</EmptyStateBody>
         </EmptyState>
       </Bullseye>

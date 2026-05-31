@@ -24,8 +24,7 @@ import {
   Title,
   Button,
   Modal,
-  ModalVariant,
-  Icon
+  ModalVariant
 } from '@patternfly/react-core';
 import { CheckCircleIcon, ExclamationCircleIcon, PenIcon } from '@patternfly/react-icons';
 import { useTranslation } from 'react-i18next';
@@ -91,9 +90,7 @@ const Details: FC<{ onGoTo: (page: number) => void }> = function ({ onGoTo }) {
     StatusCell: ({ data }: SKComponentProps<CrdStatusCondition<StatusSiteType>>) => {
       if (data.reason === 'Error') {
         return (
-          <Icon status="danger">
-            <ExclamationCircleIcon />
-          </Icon>
+          <ExclamationCircleIcon color="var(--pf-t--global--icon--color--status--danger--default)" />
         );
       }
 
@@ -102,9 +99,7 @@ const Details: FC<{ onGoTo: (page: number) => void }> = function ({ onGoTo }) {
       }
 
       return (
-        <Icon status="success">
-          <CheckCircleIcon />
-        </Icon>
+        <CheckCircleIcon color="var(--pf-t--global--icon--color--status--success--default)" />
       );
     }
   };

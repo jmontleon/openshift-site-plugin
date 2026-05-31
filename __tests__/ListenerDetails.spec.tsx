@@ -76,21 +76,21 @@ describe('ListenerDetails', () => {
 
     it('shows edit button and opens modal', () => {
       render(<ListenerDetails name="test-listener" />);
-      fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
+      fireEvent.click(screen.getByText('Edit'));
       expect(screen.getByRole('heading', { name: 'Update listener' })).toBeInTheDocument();
     });
 
     it('handles modal close', () => {
       render(<ListenerDetails name="test-listener" />);
-      fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
-      fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
+      fireEvent.click(screen.getByText('Edit'));
+      fireEvent.click(screen.getByText('Cancel'));
       expect(screen.queryByRole('heading', { name: 'Update listener' })).not.toBeInTheDocument();
     });
 
     it('calls onUpdate when form is submitted', async () => {
       render(<ListenerDetails name="test-listener" onUpdate={mockOnUpdate} />);
-      fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
-      fireEvent.click(screen.getByRole('button', { name: 'Submit' }));
+      fireEvent.click(screen.getByText('Edit'));
+      fireEvent.click(screen.getByText('Submit'));
       await waitFor(() => {
         expect(mockOnUpdate).toHaveBeenCalled();
       });

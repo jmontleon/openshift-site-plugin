@@ -12,9 +12,7 @@ import {
   Wizard,
   WizardFooterWrapper,
   WizardHeader,
-  WizardStep,
-  PageSection,
-  PageSectionVariants
+  WizardStep
 } from '@patternfly/react-core';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
@@ -30,7 +28,7 @@ enum ValidForUnit {
   Hours = 'h'
 }
 
-const ButtonName: string[] = ['Create', 'Done'];
+const ButtonName: string[] = ['Submit', 'Done'];
 
 const GrantForm: FC<{ onSubmit?: () => void; onCancel?: () => void }> = memo(({ onCancel }) => {
   const { t } = useTranslation(I18nNamespace);
@@ -133,11 +131,11 @@ const GrantForm: FC<{ onSubmit?: () => void; onCancel?: () => void }> = memo(({ 
       footer={
         <>
           {validationError && step === 1 && (
-            <PageSection variant={PageSectionVariants.light}>
+            <div>
               <Alert variant="danger" title={t('An error occurred')} aria-live="polite" isInline>
                 {validationError}
               </Alert>
-            </PageSection>
+            </div>
           )}
 
           <WizardFooterWrapper>

@@ -1,4 +1,4 @@
-import { useState, FC, useCallback, KeyboardEvent } from 'react';
+import { useState, FC, useCallback, KeyboardEvent, MouseEvent } from 'react';
 
 import { RESTApi } from '@API/REST.api';
 import { DEFAULT_ISSUER, DEFAULT_SERVICE_ACCOUNT, I18nNamespace } from '@config/config';
@@ -133,9 +133,9 @@ const FormPage: FC<FormPageProps> = function ({
   const [isExpanded, setIsExpanded] = useState(false);
   const { validated, validateInput } = useValidatedInput();
 
-  const handleToggle = useCallback(() => {
-    setIsExpanded(!isExpanded);
-  }, [isExpanded]);
+  const handleToggle = useCallback((_event: MouseEvent, expanded: boolean) => {
+    setIsExpanded(expanded);
+  }, []);
 
   const handleChangeName = (value: string) => {
     setName(value);

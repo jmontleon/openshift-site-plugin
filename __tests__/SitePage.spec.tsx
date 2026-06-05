@@ -111,10 +111,10 @@ describe('SitePage', () => {
     const listenersTab = screen.getByText('ListenersTab').closest('button');
     const connectorsTab = screen.getByText('ConnectorsTab').closest('button');
 
-    expect(getStartedTab).toHaveAttribute('aria-disabled', 'true');
-    expect(linksTab).toHaveAttribute('aria-disabled', 'true');
-    expect(listenersTab).toHaveAttribute('aria-disabled', 'true');
-    expect(connectorsTab).toHaveAttribute('aria-disabled', 'true');
+    expect(getStartedTab).toBeDisabled();
+    expect(linksTab).toBeDisabled();
+    expect(listenersTab).toBeDisabled();
+    expect(connectorsTab).toBeDisabled();
   });
 
   it('enables tabs when site is configured', () => {
@@ -133,10 +133,10 @@ describe('SitePage', () => {
     const listenersTab = screen.getByText('ListenersTab').closest('button');
     const connectorsTab = screen.getByText('ConnectorsTab').closest('button');
 
-    expect(getStartedTab).not.toHaveAttribute('aria-disabled', 'true');
-    expect(linksTab).not.toHaveAttribute('aria-disabled', 'true');
-    expect(listenersTab).not.toHaveAttribute('aria-disabled', 'true');
-    expect(connectorsTab).not.toHaveAttribute('aria-disabled', 'true');
+    expect(getStartedTab).not.toBeDisabled();
+    expect(linksTab).not.toBeDisabled();
+    expect(listenersTab).not.toBeDisabled();
+    expect(connectorsTab).not.toBeDisabled();
   });
 
   it('handles error state correctly', () => {

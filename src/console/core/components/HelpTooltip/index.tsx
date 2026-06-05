@@ -6,7 +6,7 @@ import styles from '@patternfly/react-styles/css/components/Form/form';
 
 export const TooltipInfoButton: FC<{ content: string }> = function ({ content }) {
   return (
-    <Popover bodyContent={content}>
+    <Popover bodyContent={content} appendTo="inline">
       <button
         tabIndex={-1}
         type="button"

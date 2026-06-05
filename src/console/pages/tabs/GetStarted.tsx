@@ -6,6 +6,7 @@ import DeploymentNetworkConsoleButton from '@pages/components/DeploymentNetworkC
 import {
   Button,
   ButtonVariant,
+  Content,
   DataList,
   DataListAction,
   DataListCell,
@@ -16,9 +17,7 @@ import {
   FlexItem,
   Modal,
   ModalVariant,
-  PageSection,
-  Text,
-  TextContent
+  PageSection
 } from '@patternfly/react-core';
 import { useTranslation } from 'react-i18next';
 
@@ -78,10 +77,8 @@ const GetStarted: FC<{ siteId: string }> = function ({ siteId }) {
               <DataListCell key={`key=${actionName}`}>
                 <Flex spaceItems={{ default: 'spaceItemsMd' }} direction={{ default: 'column' }}>
                   <FlexItem>
-                    <TextContent>
-                      <Text component="h1">{title}</Text>
-                      <Text component="p">{description}</Text>
-                    </TextContent>
+                    <Content component="h1">{title}</Content>
+                    <Content component="p">{description}</Content>
                   </FlexItem>
                 </Flex>
               </DataListCell>,
@@ -109,18 +106,16 @@ const GetStarted: FC<{ siteId: string }> = function ({ siteId }) {
   return (
     <>
       <PageSection>
-        <TextContent>
-          <Text component="p">
-            {t(
-              'Skupper is a layer 7 network. It enables secure communication across Kubernetes clusters with no VPNs or special firewall rules',
-              { skupperName: process.env.SKUPPER_NAME }
-            )}
-            <br />
-            {t('The site console is used during network setup.')}
+        <Content component="p">
+          {t(
+            'Skupper is a layer 7 network. It enables secure communication across Kubernetes clusters with no VPNs or special firewall rules',
+            { skupperName: process.env.SKUPPER_NAME }
+          )}
+          <br />
+          {t('The site console is used during network setup.')}
 
-            <ExternalLink href="https://skupper.io/docs/console/index.html" text={t('Learn more about the console')} />
-          </Text>
-        </TextContent>
+          <ExternalLink href="https://skupper.io/docs/console/index.html" text={t('Learn more about the console')} />
+        </Content>
       </PageSection>
 
       <DataList aria-label="get-started-data list">
@@ -160,9 +155,7 @@ const GetStarted: FC<{ siteId: string }> = function ({ siteId }) {
 
       <PageSection>
         <br />
-        <TextContent>
-          <Text component="h1">{t('More information on using the CLI')}</Text>
-        </TextContent>
+        <Content component="h1">{t('More information on using the CLI')}</Content>
         <br />
         <ExternalLink
           href="https://skupper.io/docs/cli/index.html#creating-using-cli"

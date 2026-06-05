@@ -8,8 +8,6 @@ import {
   EmptyStateActions,
   EmptyStateBody,
   EmptyStateFooter,
-  EmptyStateHeader,
-  EmptyStateIcon,
   EmptyStateVariant,
   Modal,
   ModalVariant
@@ -27,12 +25,12 @@ const CreateSitePage = function () {
   return (
     <>
       <Bullseye>
-        <EmptyState variant={EmptyStateVariant.xl}>
-          <EmptyStateHeader
-            titleText={t('No site configured')}
-            headingLevel="h4"
-            icon={<EmptyStateIcon icon={CubesIcon} />}
-          />
+        <EmptyState
+          variant={EmptyStateVariant.xl}
+          titleText={t('No site configured')}
+          headingLevel="h4"
+          icon={CubesIcon}
+        >
           <EmptyStateBody>
             {t('This namespace is not configured to be a site. Please create a site to get started.')}
           </EmptyStateBody>

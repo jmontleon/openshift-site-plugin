@@ -1,6 +1,6 @@
 import { FC, ReactNode } from 'react';
 
-import { Flex, FlexItem, Panel, Split, SplitItem, Text, Title } from '@patternfly/react-core';
+import { Content, Flex, FlexItem, Panel, Split, SplitItem, Title } from '@patternfly/react-core';
 
 import ExternalLink from '../ExternalLink';
 
@@ -31,7 +31,7 @@ const InstructionBlock: FC<{
               <Title headingLevel="h3">{title}</Title>
             </FlexItem>
             <FlexItem>
-              <Text>{description}</Text>
+              <Content>{description}</Content>
             </FlexItem>
 
             <FlexItem>

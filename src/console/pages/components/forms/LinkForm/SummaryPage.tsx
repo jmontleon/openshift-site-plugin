@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 
 import { I18nNamespace } from '@config/config';
 import { useWatchedSkupperResource } from '@hooks/useSkupperWatchResource';
-import { Icon, Bullseye, Spinner, TextContent, Text, TextVariants, Flex, FlexItem } from '@patternfly/react-core';
+import { Bullseye, Spinner, Content, ContentVariants, Flex, FlexItem } from '@patternfly/react-core';
 import { CheckCircleIcon, ExclamationCircleIcon } from '@patternfly/react-icons';
 import { useTranslation } from 'react-i18next';
 
@@ -92,18 +92,16 @@ export const SummaryPage = function () {
         <Bullseye>
           <Flex alignItems={{ default: 'alignItemsCenter' }} direction={{ default: 'column' }}>
             <FlexItem>
-              <Icon size="xl" status="danger">
-                <ExclamationCircleIcon />
-              </Icon>
+              <ExclamationCircleIcon size="xl" color="var(--pf-t--global--icon--color--status--danger--default)" />
             </FlexItem>
 
             <FlexItem>
-              <TextContent style={{ textAlign: 'center' }}>
-                <Text component={TextVariants.h2} style={{ textAlign: 'center' }}>
+              <Content style={{ textAlign: 'center' }}>
+                <Content component={ContentVariants.h2} style={{ textAlign: 'center' }}>
                   {t('It seems there was an error while creating the link')}
-                </Text>
-                <Text>{error}</Text>
-              </TextContent>
+                </Content>
+                <Content component="p">{error}</Content>
+              </Content>
             </FlexItem>
           </Flex>
         </Bullseye>
@@ -116,18 +114,16 @@ export const SummaryPage = function () {
       <Bullseye>
         <Flex alignItems={{ default: 'alignItemsCenter' }} direction={{ default: 'column' }}>
           <FlexItem>
-            <Icon size="xl" status="success">
-              <CheckCircleIcon />
-            </Icon>
+            <CheckCircleIcon size="xl" color="var(--pf-t--global--icon--color--status--success--default)" />
           </FlexItem>
 
           <FlexItem>
-            <TextContent>
-              <Text component={TextVariants.h2} style={{ textAlign: 'center' }}>
+            <Content>
+              <Content component={ContentVariants.h2} style={{ textAlign: 'center' }}>
                 {t('Link created')}
-              </Text>
-              <Text>{t('Click Done to close the window')}</Text>
-            </TextContent>
+              </Content>
+              <Content component="p">{t('Click Done to close the window')}</Content>
+            </Content>
           </FlexItem>
         </Flex>
       </Bullseye>

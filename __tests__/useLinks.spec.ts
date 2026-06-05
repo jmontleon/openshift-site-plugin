@@ -26,8 +26,8 @@ function renderHookTest<TResult>(callback: () => TResult) {
   };
 
   return {
-    rerender: () => {
-      act(() => {
+    rerender: async () => {
+      await act(() => {
         render(createElement(TestComponent));
       });
     },
@@ -73,9 +73,9 @@ describe('useLinks', () => {
     mockCreateObjectURL.mockReturnValue('mock-url');
   });
 
-  it('returns data and loading state', () => {
+  it('returns data and loading state', async () => {
     const { rerender, result } = renderHookTest(() => useLinks());
-    rerender();
+    await rerender();
 
     expect(result().loading).toBe(false);
     expect(result().data.accessGrants).toEqual(mockData.accessGrants);
@@ -89,7 +89,7 @@ describe('useLinks', () => {
     vi.mocked(RESTApi.deleteAccessToken).mockResolvedValue();
 
     const { rerender, result } = renderHookTest(() => useLinks());
-    rerender();
+    await rerender();
 
     await act(async () => {
       result().actions.handleDeleteLink('test-token');
@@ -99,7 +99,7 @@ describe('useLinks', () => {
     expect(RESTApi.deleteLink).toHaveBeenCalledWith('test-token');
   });
 
-  it('handles download grant', () => {
+  it('handles download grant', async () => {
     const mockLink = document.createElement('a');
     const mockClick = vi.fn();
     Object.defineProperty(mockLink, 'click', { value: mockClick });
@@ -113,9 +113,9 @@ describe('useLinks', () => {
     mockRemoveChild.mockImplementation(() => mockLink);
 
     const { rerender, result } = renderHookTest(() => useLinks());
-    rerender();
+    await rerender();
 
-    act(() => result().actions.handleDownloadGrant(mockData.accessGrants[0] as AccessGrantCrdResponse));
+    await act(() => result().actions.handleDownloadGrant(mockData.accessGrants[0] as AccessGrantCrdResponse));
 
     expect(mockCreateElement).toHaveBeenCalledWith('a');
     expect(mockAppendChild).toHaveBeenCalled();
@@ -137,7 +137,7 @@ describe('useLinks', () => {
     vi.mocked(RESTApi.deleteAccessToken).mockResolvedValue();
 
     const { rerender, result } = renderHookTest(() => useLinks());
-    rerender();
+    await rerender();
 
     await act(async () => {
       result().actions.handleDeleteLink('test-link-with-partial-token');

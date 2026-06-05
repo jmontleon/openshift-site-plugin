@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 
 import { I18nNamespace } from '@config/config';
 import { useWatchedSkupperResource } from '@hooks/useSkupperWatchResource';
-import { Bullseye, Spinner, Content, ContentVariants, Flex, FlexItem } from '@patternfly/react-core';
+import { Bullseye, Icon, Spinner, Content, ContentVariants, Flex, FlexItem } from '@patternfly/react-core';
 import { CheckCircleIcon, ExclamationCircleIcon } from '@patternfly/react-icons';
 import { useTranslation } from 'react-i18next';
 
@@ -92,7 +92,7 @@ export const SummaryPage = function () {
         <Bullseye>
           <Flex alignItems={{ default: 'alignItemsCenter' }} direction={{ default: 'column' }}>
             <FlexItem>
-              <ExclamationCircleIcon size="xl" color="var(--pf-t--global--icon--color--status--danger--default)" />
+              <Icon size="xl" status="danger"><ExclamationCircleIcon /></Icon>
             </FlexItem>
 
             <FlexItem>
@@ -114,7 +114,7 @@ export const SummaryPage = function () {
       <Bullseye>
         <Flex alignItems={{ default: 'alignItemsCenter' }} direction={{ default: 'column' }}>
           <FlexItem>
-            <CheckCircleIcon size="xl" color="var(--pf-t--global--icon--color--status--success--default)" />
+            <Icon size="xl" status="success"><CheckCircleIcon /></Icon>
           </FlexItem>
 
           <FlexItem>

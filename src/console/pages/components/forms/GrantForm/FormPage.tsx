@@ -110,7 +110,7 @@ export const FormPage: FC<{
           <FormGroup
             fieldId="redemption-allowed-input"
             label={t('Redemptions Allowed')}
-            labelIcon={<TooltipInfoButton content={t('tooltipRedemptionAllowed')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipRedemptionAllowed')} />}
             title=""
           >
             <TextInput
@@ -124,7 +124,7 @@ export const FormPage: FC<{
           <FormGroup
             fieldId="code-input"
             label={t('Code')}
-            labelIcon={<TooltipInfoButton content={t('tooltipCode')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipCode')} />}
             title=""
           >
             <TextInput aria-label="code input" value={code} onChange={(_, value) => handleSetCode(value)} />
@@ -133,7 +133,7 @@ export const FormPage: FC<{
           <FormGroup
             fieldId="expirationWindow-input"
             label={t('Valid for')}
-            labelIcon={<TooltipInfoButton content={t('tooltipExpirationWindow')} />}
+            labelHelp={<TooltipInfoButton content={t('tooltipExpirationWindow')} />}
             title=""
           >
             <InputGroup>

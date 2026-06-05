@@ -10,6 +10,7 @@ import {
   EmptyStateFooter,
   EmptyStateVariant,
   Modal,
+  ModalHeader,
   ModalVariant
 } from '@patternfly/react-core';
 import { CubesIcon } from '@patternfly/react-icons';
@@ -43,12 +44,11 @@ const CreateSitePage = function () {
       </Bullseye>
 
       <Modal
-        title={t('Create site')}
         variant={ModalVariant.medium}
         isOpen={isOpen}
         aria-label="Form create site"
-        showClose={false}
       >
+        <ModalHeader title={t('Create site')} />
         <SiteForm onCancel={() => setIsOpen(false)} />
       </Modal>
     </>

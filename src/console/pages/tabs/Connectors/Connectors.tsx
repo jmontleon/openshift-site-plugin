@@ -187,11 +187,9 @@ const Connectors = function () {
         </Stack>
 
         <Modal
-          hasNoBodyWrapper
           isOpen={areDetailsOpen}
           variant={ModalVariant.medium}
           aria-label="Form create connector"
-          showClose={false}
         >
           <ConnectorForm onSubmit={handleModalClose} onCancel={handleModalClose} title={t('Create a Connector')} />
         </Modal>

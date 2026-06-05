@@ -84,7 +84,7 @@ describe('Connectors', () => {
 
       fireEvent.click(screen.getByText('test-connector'));
       fireEvent.click(screen.getByLabelText('Close drawer panel'));
-      expect(screen.queryByLabelText('Close drawer panel')).not.toBeInTheDocument();
+      expect(screen.queryByLabelText('Close drawer panel')).not.toBeVisible();
     });
   });
 

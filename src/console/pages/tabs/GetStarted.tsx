@@ -176,11 +176,9 @@ const GetStarted: FC<{ siteId: string }> = function ({ siteId }) {
       </PageSection>
 
       <Modal
-        hasNoBodyWrapper
         variant={ModalVariant.large}
         isOpen={isModalOpen}
         aria-label={`Form ${action}`}
-        showClose={false}
       >
         {ActionFormMap[action]}
       </Modal>

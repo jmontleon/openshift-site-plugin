@@ -182,11 +182,9 @@ const Listeners = function () {
         </Stack>
 
         <Modal
-          hasNoBodyWrapper
           isOpen={!!isOpen}
           variant={ModalVariant.medium}
           aria-label="Form create listener"
-          showClose={false}
         >
           <ListenerForm onSubmit={handleModalClose} onCancel={handleModalClose} title={t('Create a listener')} />
         </Modal>

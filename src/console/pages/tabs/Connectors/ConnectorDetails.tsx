@@ -156,7 +156,7 @@ const ConnectorDetails: FC<ConnectorDetailsProps> = function ({ name, onUpdate }
           </Card>
         </Tab>
       </Tabs>
-      <Modal isOpen={!!isOpen} variant={ModalVariant.medium} aria-label="Form edit listener" showClose={false}>
+      <Modal isOpen={!!isOpen} variant={ModalVariant.medium} aria-label="Form edit listener">
         {connector && (
           <ConnectorForm
             title={t('Update connector')}
